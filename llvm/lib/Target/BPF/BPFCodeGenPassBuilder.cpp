@@ -143,12 +143,22 @@ void BPFTargetMachine::registerPassBuilderCallbacks(PassBuilder &PB) {
 
   PB.registerPipelineStartEPCallback(
       [=](ModulePassManager &MPM, OptimizationLevel) {
+        MPM.addPass(BPFRenumberPassThroughPass());
         FunctionPassManager FPM;
         FPM.addPass(BPFPreserveStaticOffsetPass(true));
         FPM.addPass(BPFAbstractMemberAccessPass(this));
         FPM.addPass(BPFPreserveDITypePass());
         FPM.addPass(BPFIRPeepholePass());
         MPM.addPass(createModuleToFunctionPassAdaptor(std::move(FPM)));
+      });
+  // LTO links modules, then optimizes them without the pipeline start.
+  PB.registerFullLinkTimeOptimizationEarlyEPCallback(
+      [=](ModulePassManager &MPM, OptimizationLevel) {
+        MPM.addPass(BPFRenumberPassThroughPass());
+      });
+  PB.registerThinLinkTimeOptimizationEarlyEPCallback(
+      [=](ModulePassManager &MPM, OptimizationLevel) {
+        MPM.addPass(BPFRenumberPassThroughPass());
       });
   PB.registerPeepholeEPCallback([=](FunctionPassManager &FPM,
                                     OptimizationLevel Level) {

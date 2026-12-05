@@ -127,6 +127,12 @@ public:
   PreservedAnalyses run(Function &F, FunctionAnalysisManager &AM);
 };
 
+class BPFRenumberPassThroughPass
+    : public RequiredPassInfoMixin<BPFRenumberPassThroughPass> {
+public:
+  PreservedAnalyses run(Module &M, ModuleAnalysisManager &AM);
+};
+
 class BPFIRPeepholePass : public RequiredPassInfoMixin<BPFIRPeepholePass> {
 public:
   PreservedAnalyses run(Function &F, FunctionAnalysisManager &AM);

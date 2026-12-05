@@ -38,6 +38,7 @@ add_llvm_target(BPFCodeGen
   BPFPreserveDIType.cpp
   BPFPreserveStaticOffset.cpp
   BPFRegisterInfo.cpp
+  BPFRenumberPassThrough.cpp
   BPFSelectionDAGInfo.cpp
   BPFSubtarget.cpp
   BPFTargetLoweringObjectFile.cpp
